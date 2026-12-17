@@ -1,252 +1,57 @@
-# README Format Specification — Public Variant
-
-This document defines a reusable README structure for public-facing documentation,
-extracted from the existing project README. It is intended to be read and applied by an
-AI agent when generating new public README files. No emojis are used; tone is formal and
-technical. Only public-facing details about Mikan are included.
-
----
-
-## 1. Overall Structure
-
-A README built with this format follows this sequence:
-
-1. Centered header block (title, tagline, badges, summary line)
-2. Project category / table of contents table
-3. One section per category, each containing a description and a details table
-4. Tools and requirements table
-5. Getting started instructions
-6. License section
-7. Centered footer block
-
----
-
-## 2. Header Block
-
-Wrapped in an HTML `<div align="center">...</div>` block so it renders centered on GitHub.
-Contains, in order:
-
-- A level-1 heading with the project name (no emoji prefix)
-- A one-line bolded tagline
-- A second descriptive line
-- A row of badges (see Section 3)
-- A horizontal rule (`---`)
-- A blockquote summary line describing scope and compatibility
-
-Template:
-
-```html
 <div align="center">
 
-# Project Name
-
-**Short bolded tagline describing the project**
-A second line providing additional context.
-
-[badges go here — see Section 3]
-
-</div>
-```
-
----
-
-```markdown
-> Contextual summary line describing what the repository contains and any compatibility notes.
-```
-
----
-
-## 3. Badges
-
-Badges are generated using the [shields.io](https://shields.io) service and embedded as Markdown
-image links wrapped in a hyperlink. Syntax pattern:
-
-```markdown
-[![Label](https://img.shields.io/badge/LEFT_TEXT-RIGHT_TEXT-COLOR?style=for-the-badge&logo=LOGO_NAME&logoColor=white)](TARGET_URL)
-```
-
-Rules for constructing a badge:
-
-- `LEFT_TEXT` and `RIGHT_TEXT` use `%20` for spaces and `-` as the internal separator; a literal
-  hyphen in the label must be escaped as `--`.
-- `COLOR` is a hex code (no `#`) or a named color.
-- `style=for-the-badge` produces the large rectangular badge style used throughout this format;
-  omit for a smaller flat badge.
-- `logo` accepts any [simple-icons](https://simpleicons.org) slug (e.g. `github`, `supabase`,
-  `typescript`).
-- The badge should link to a relevant external resource (official docs, certification page, license
-  file).
-- A count or metric badge (e.g. number of files) can be static, without a logo or link:
-
-```markdown
-![Label](https://img.shields.io/badge/LABEL-VALUE-COLOR?style=for-the-badge)
-```
-
-Place three to five badges in a single row, separated by line breaks or spaces.
-
----
-
-## 4. Table of Contents / Category Table
-
-Immediately after the header, provide a summary table listing every major section, linked to its
-anchor:
-
-```markdown
-| # | Category | Topics Covered | Files |
-|---|----------|-----------------|-------|
-| 1 | [Category Name](#category-anchor) | Short comma-separated topic list | Count |
-```
-
-Anchor links use GitHub's auto-generated heading slugs (lowercase, spaces replaced with hyphens).
-
----
-
-## 5. Section Format
-
-Each category from the table of contents becomes its own section, in the same order. Structure
-per section:
-
-```markdown
-## Category Name
-
-> Path: [`/Folder Name`](./Folder%20Name/)
-
-One or two sentences describing the purpose and skills covered by this category.
-
-| Project | Description |
-|---------|--------------|
-| `filename.ext` | One-line description of what this file demonstrates |
-
-[Optional] Reference link: [Supplementary Notes](./Folder%20Name/notes.md)
-```
-
-Notes:
-
-- File paths with spaces use `%20` in the link target.
-- The description table is the core content unit — one row per file/artifact.
-- Keep descriptions factual and specific (what is configured, what protocol, what scenario), not
-  promotional.
-
----
-
-## 6. Tools and Requirements Table
-
-A standard two-to-three column table listing required software and its purpose:
-
-```markdown
-## Tools and Requirements
-
-| Tool | Version | Purpose |
-|------|---------|---------|
-| [Tool Name](URL) | Version constraint | What it is used for |
-
-> Note: any setup caveat or compatibility note.
-```
-
----
-
-## 7. Getting Started
-
-A numbered list of setup steps, using fenced code blocks for commands:
-
-```markdown
-## Getting Started
-
-1. Install [Required Tool](URL)
-2. Clone this repository
-   ```bash
-   git clone https://github.com/USERNAME/REPO.git
-   cd REPO
-   ```
-3. Additional setup or usage step
-4. Verification step
-```
-
----
-
-## 8. License Section
-
-```markdown
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-```
-
-Adjust license type as applicable; keep this section brief.
-
----
-
-## 9. Footer Block
-
-Mirrors the header: a centered `<div align="center">...</div>` block containing a short closing
-line and an optional call to action (e.g. requesting the repository be starred).
-
-```html
-<div align="center">
-
-Built with [technology/tool names].
-
-Star this repository if it was useful.
-
-</div>
-```
-
----
-
-# Mikan Public README
-
-Generated from the public-facing details of the Mikan mobile classroom application.
-
-## Mikan Icons
-
-![Mikan Logo](assets/images/app-logo.png width=128)
-![Mikan Icon](assets/images/icon.png width=64)
-
----
-
-## 1. Header Block
-
-<div align="center">
+<img src="public/android-icon-foreground.png" alt="Mikan app icon" width="128" />
 
 # Mikan
 
-**Never Miss a Drop** — positioning: *Your Classroom, At your fingertips.*
+**Never Miss a Drop** — *Your Classroom, Perfectly Pounce-able.*
 
-[badges go here — see Section 3]
+[![Mikan](https://img.shields.io/badge/Mikan-v1.1-FF6B2C?style=for-the-badge)](https://github.com/daveaillerr/mikan-app)
+[![React Native](https://img.shields.io/badge/React%20Native-Expo-1E1B18?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev)
+[![Supabase](https://img.shields.io/badge/Supabase-Backend-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-FF6B2C?style=for-the-badge)](LICENSE)
 
 </div>
 
 ---
 
-> Mobile-first, zero-clutter pocket-classroom app for students & teachers. Backend: Supabase
-> (Postgres + RLS + Storage), free-tier compliant. Frontend: React Native with Expo (Expo
-> Router, TypeScript, TanStack Query).
+> Mobile-first, zero-clutter pocket classroom app for students and teachers. The Mikan app is
+> built with React Native and Expo (Expo Router, TypeScript, TanStack Query) on a Supabase
+> backend (Postgres, Row Level Security, Storage), designed to stay within free-tier limits.
+> This repository hosts the public Mikan website and product documentation.
 
 ---
 
-## 2. Table of Contents
+## Table of Contents
 
-| # | Category | Topics Covered | Files |
-|---|----------|-----------------|-------|
-| 1 | Mission & Vision | Project tagline, positioning statement, target audience, problem statement, success metrics | 1 |
-| 2 | Core Features | Authentication, class management, feed with urgent banner, file pass-through, exercises & grading, push notifications | 6 |
-| 3 | Design System | Color palette ("Mikan Sunbeam"), typography, tactile specs, mascot icon, onboarding experience | 1 |
-| 4 | Getting Started | Prerequisites, installation, development server, verification, platform notes | 1 |
-| 5 | License | Project licensing terms | 1 |
+- [Overview](#overview)
+  - [Mission & Vision](#mission--vision)
+  - [User Roles](#user-roles)
+- [Core Features](#core-features)
+  - [Authentication & Role Onboarding](#authentication--role-onboarding)
+  - [Classroom Management](#classroom-management)
+  - [Class Feed, Announcements & File Pass-Through](#class-feed-announcements--file-pass-through)
+  - [Exercises & Manual Grading](#exercises--manual-grading)
+  - [Push Notifications](#push-notifications)
+  - [Navigation](#navigation)
+- [Design System](#design-system)
+  - [Mascot & Personality](#mascot--personality)
+  - [Color Palette](#color-palette-mikan-sunbeam)
+  - [Typography](#typography)
+  - [Tactile 3D-lip Borders](#tactile-3d-lip-borders)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Development Server](#development-server)
+  - [Production Build](#production-build)
+  - [Verification](#verification)
+- [License](#license)
 
 ---
 
-## 3. Badges
+## Overview
 
-[![Mikan](https://img.shields.io/badge/Mikan-1.1-%23FF6B2C?style=for-the-badge&logo=simple-icons&logoColor=white)](https://github.com/USERNAME/mikan)
-[![Supabase](https://img.shields.io/badge/Supabase-v2-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-%23FFFFFF?style=for-the-badge)]
-
----
-
-## 4. Overview
-
-### 4.1 Mission & Vision
+### Mission & Vision
 
 **Tagline:** *"Never Miss a Drop"*
 
@@ -263,12 +68,13 @@ Generated from the public-facing details of the Mikan mobile classroom applicati
 **Value Proposition:** Students can never miss an urgent announcement, open lecture files on their phones in one tap, and submit photo or file assignments in seconds. All of it runs on free-tier infrastructure.
 
 **Success Metrics (first pilot class, 4 weeks after launch):**
+
 - At least 70% of enrolled students open the app weekly.
 - At least 60% of urgent posts are opened within 1 hour of the push notification.
 - At least 80% of exercise submissions complete in under 60 seconds from tapping "Submit Work."
 - Storage usage stays under 70% of the 1 GB free limit.
 
-### 4.2 User Roles
+### User Roles
 
 | Role | Can do |
 |---|---|
@@ -279,26 +85,27 @@ Role is chosen once at first sign-in and cannot be changed in v1. Switching role
 
 ---
 
-## 5. Core Features
+## Core Features
 
-### 5.1 Authentication & Role Onboarding
+### Authentication & Role Onboarding
 
 - **Google OAuth only** via Supabase Auth (avoids the free-tier 2 emails/hour limit and password resets).
 - On first sign-in the user picks Student or Teacher, and a `profiles` row is created.
 - "I have a class code" starts Google sign-in first, then opens join-code entry. A class code alone never grants access.
 
 **Acceptance criteria:**
+
 - A new user reaches the feed or an empty state in 3 taps or fewer.
 - A returning user lands directly in their last-viewed class.
 
-### 5.2 Classroom Management
+### Classroom Management
 
 - **Create class (Teacher):** enter a class name (e.g., "BIO 101: Cell Biology"); the system generates a unique 6-character alphanumeric join code (e.g., MIK409). Ambiguous characters (0/O, 1/I) are excluded.
 - **Join class (Student):** enter the code and enroll immediately. Invalid codes show an inline error. Re-joining is a no-op.
 - Teachers can view the enrolled student list and copy or regenerate the join code.
 - A user can belong to multiple classes; the Classes tab switches between them.
 
-### 5.3 Class Feed, Announcements & File Pass-Through
+### Class Feed, Announcements & File Pass-Through
 
 - **Feed:** newest first, pull-to-refresh, with distinct card types for announcements, materials, and exercises.
 - **Urgent toggle:** teachers can set `is_urgent = true` on a post.
@@ -317,7 +124,7 @@ Role is chosen once at first sign-in and cannot be changed in v1. Switching role
   - The attachment chip shows file name, type icon, and size.
 - **Share button:** each announcement card uses the native OS Share sheet with pre-formatted text (title, "URGENT" tag if applicable, attachment name, link). Falls back to clipboard copy if the share sheet is unavailable.
 
-### 5.4 Exercises & Manual Grading
+### Exercises & Manual Grading
 
 - **Create exercise (Teacher):** title, instructions, optional attachment or link, due date and time.
 - **Student card state:** status pill (Not Submitted, Due Soon, Overdue, Submitted, Graded) using semantic colors. Due Soon means within 24 hours.
@@ -331,7 +138,7 @@ Role is chosen once at first sign-in and cannot be changed in v1. Switching role
   - Enter a grade (e.g., 9.5/10) plus short text feedback.
   - Students see the grade and feedback on the exercise card.
 
-### 5.5 Push Notifications
+### Push Notifications
 
 | Event | Recipients | Priority |
 |---|---|---|
@@ -344,7 +151,7 @@ Role is chosen once at first sign-in and cannot be changed in v1. Switching role
 - Users can mute a class's notifications in Settings.
 - The bell opens a simple in-app notification list (last 30 days).
 
-### 5.6 Navigation
+### Navigation
 
 - **Home:** feed for the currently selected class.
 - **Classes:** list of the user's classes, plus Create (teacher) and Join (student).
@@ -353,9 +160,9 @@ Role is chosen once at first sign-in and cannot be changed in v1. Switching role
 
 ---
 
-## 6. Design System
+## Design System
 
-### 6.1 Mascot & Personality
+### Mascot & Personality
 
 **Mikan the Ginger Cat:** A friendly, 2D flat lineless vector ginger cat wearing a graduation cap
 (inspired by Duolingo's clean geometric vector style). Appears only on the onboarding screen,
@@ -364,7 +171,7 @@ never inside the class feed.
 **Onboarding greeting:** *"Your Classroom, Perfectly Pounce-able"* with the mascot illustration
 holding a tablet showing the Mikan icon.
 
-### 6.2 Color Palette ("Mikan Sunbeam")
+### Color Palette ("Mikan Sunbeam")
 
 | Token | Hex | Usage |
 |---|---|---|
@@ -383,13 +190,13 @@ holding a tablet showing the Mikan icon.
 **Accessibility:** White text on tangerine fails WCAG AA at small sizes. Use semibold at 16px or
 larger on tangerine surfaces, or Primary Ink on Citrus Glow for small text.
 
-### 6.3 Typography
+### Typography
 
 - **Headings:** PlusJakartaSans (Bold / ExtraBold) — Modern, geometric, and approachable.
 - **Body Copy:** Inter (Regular / Medium / SemiBold) — High legibility for multi-paragraph instructions.
 - **Join Codes / File Tags:** JetBrainsMono (Bold) — Crisp monospace rendering for 6-character class join codes and file badges.
 
-### 6.4 Tactile 3D-lip Borders (Duolingo-inspired physical depth)
+### Tactile 3D-lip Borders (Duolingo-inspired physical depth)
 
 - Card: `borderWidth: 2`, `borderBottomWidth: 4`, `borderColor: warmStone`, `backgroundColor: pureMilk`, `borderRadius: lg`.
 - Primary button: `backgroundColor: primaryTangerine`, `borderBottomWidth: 4`, `borderBottomColor: burntMarmalade`, `borderRadius: lg`.
@@ -397,67 +204,59 @@ larger on tangerine surfaces, or Primary Ink on Citrus Glow for small text.
 
 ---
 
-## 7. Getting Started
+## Getting Started
 
-### 7.1 Prerequisites
+### Prerequisites
 
-- [Expo](https://expo.dev) — version ~58
-- [Node.js](https://nodejs.org) — version >=18
-- [bun](https://bun.sh) — version >=1.1 (preferred package manager)
-- [TypeScript](https://typescriptlang.org) — latest (strict mode enabled)
-- [Supabase](https://supabase.com) — v2 (Auth + Postgres + Storage)
+| Tool | Version | Purpose |
+|------|---------|---------|
+| [Node.js](https://nodejs.org) | 20.9 or newer | Runtime for Next.js |
+| [npm](https://www.npmjs.com) | 10 or newer | Dependency management (ships with Node.js) |
 
-### 7.2 Installation
+### Installation
 
-```bash
-bun install
-# or
-npm install
-```
+1. Clone this repository
+   ```bash
+   git clone https://github.com/daveaillerr/mikan-app.git
+   cd mikan-app
+   ```
+2. Install dependencies
+   ```bash
+   npm install
+   ```
 
-### 7.3 Development Server
-
-```bash
-npx expo start --clear
-```
-
-### 7.4 Run on iOS
+### Development Server
 
 ```bash
-npx expo run:ios
+npm run dev
 ```
 
-### 7.5 Run on Android
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Production Build
 
 ```bash
-npx expo run:android
+npm run build
+npm start
 ```
 
-### 7.6 Web
+### Verification
 
-```bash
-npx expo start --web
-```
-
-### 7.7 Verification
-
-Start the development server and verify the onboarding screen renders at
-`http://localhost:19002` with the Mikan wordmark centered above the mascot, and Google
-OAuth flow initiates via the `mikan://` deep link.
+Run the development server and confirm the landing page renders at
+`http://localhost:3000` with the Mikan wordmark and mascot, and that `/showcase`,
+`/people`, `/about`, `/pilot`, `/join`, and `/press-kit` resolve.
 
 ---
 
-## 8. License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-## 9. Footer Block
-
 <div align="center">
 
-Built with Expo, TypeScript, TanStack Query, and Supabase.
+Built with Next.js, React, Tailwind CSS, GSAP, and TypeScript.
 
 Star this repository if it was useful.
 
