@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+:root {
+  --tangerine: #FF6B2C;
+  --lip: #D1480F;
+  --citrus-glow: #FFF0E6;
+  --warm-cream: #FFFBF7;
+  --milk: #FFFFFF;
+  --warm-stone: #E6E0DA;
+  --espresso-ink: #1E1B18;
+  --warm-slate: #6E655F;
+  --matcha: #2E9E6B;
+  --marigold: #D9820B;
+  --crimson: #D9383A;
+}
+
+@layer base {
+  html {
+    background-color: var(--warm-cream);
+    color: var(--espresso-ink);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    background-color: var(--warm-cream);
+    color: var(--espresso-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono), monospace;
+  }
+}
+
+.tactile-btn {
+  border: 2px solid var(--espresso-ink);
+  box-shadow: 0 4px 0 var(--espresso-ink);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.tactile-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--espresso-ink);
+}
+
+.tactile-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--espresso-ink);
+}
+
+.tactile-btn-primary {
+  background-color: var(--tangerine);
+  color: var(--espresso-ink);
+  border: 2px solid var(--espresso-ink);
+  box-shadow: 0 4px 0 var(--lip);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.tactile-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--lip);
+}
+
+.tactile-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lip);
+}
+
+@keyframes dropEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drop-enter {
+  animation: dropEnter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-mascot-float {
+  animation: mascotFloat 4s ease-in-out infinite;
+}
+
+@keyframes urgentSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-urgent-slide {
+  animation: urgentSlide 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+@keyframes partLeft {
+  from {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateX(-14px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes partRight {
+  from {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateX(14px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes surfaceSnap {
+  from {
+    transform: translateY(18px) scale(0.96);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes compressBar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.25);
+  }
+}
+
+@keyframes readProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-hero-headline {
+    animation: heroHeadlineParallax linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+
+  .scroll-hero-art {
+    animation: heroArtParallax linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+
+  .scroll-hero-blobs {
+    animation: heroBlobsParallax linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+
+  .scroll-tile-assemble {
+    animation: tileAssemble linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  .scroll-pile-1 {
+    animation: pileUp1 linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;
+  }
+
+  .scroll-pile-2 {
+    animation: pileUp2 linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 65%;
+  }
+
+  .scroll-sort-row {
+    animation: sortRow linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;
+  }
+
+  .scroll-char-1 { animation: charPop linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+  .scroll-char-2 { animation: charPop linear both; animation-timeline: view(); animation-range: entry 16% cover 36%; }
+  .scroll-char-3 { animation: charPop linear both; animation-timeline: view(); animation-range: entry 22% cover 42%; }
+  .scroll-char-4 { animation: charPop linear both; animation-timeline: view(); animation-range: entry 28% cover 48%; }
+  .scroll-char-5 { animation: charPop linear both; animation-timeline: view(); animation-range: entry 34% cover 54%; }
+  .scroll-char-6 { animation: charPop linear both; animation-timeline: view(); animation-range: entry 40% cover 60%; }
+
+  .scroll-urgent-lift {
+    animation: urgentLift linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;
+  }
+
+  .scroll-file-travel {
+    animation: fileTravel linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;
+  }
+
+  .scroll-fill-bar {
+    transform-origin: left center;
+    animation: fillBar linear both;
+    animation-timeline: view();
+    animation-range: entry 15% cover 60%;
+  }
+
+  .scroll-storage-bar {
+    transform-origin: left center;
+    animation: storageBar linear both;
+    animation-timeline: view();
+    animation-range: entry 15% cover 65%;
+  }
+
+  .scroll-role-left {
+    animation: roleShiftLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;
+  }
+
+  .scroll-role-right {
+    animation: roleShiftRight linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 55%;
+  }
+
+  .scroll-part-left {
+    animation: partLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 50%;
+  }
+
+  .scroll-part-right {
+    animation: partRight linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 50%;
+  }
+
+  .scroll-surface {
+    animation: surfaceSnap linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+
+  .scroll-compress-bar {
+    transform-origin: left center;
+    animation: compressBar linear both;
+    animation-timeline: view();
+    animation-range: entry 15% cover 55%;
+  }
+}
+
+@keyframes heroHeadlineParallax {
+  from { transform: translateY(0); }
+  to { transform: translateY(-36px); }
+}
+
+@keyframes heroArtParallax {
+  from { transform: translateY(24px) scale(1); }
+  to { transform: translateY(-14px) scale(0.97); }
+}
+
+@keyframes heroBlobsParallax {
+  from { transform: translateY(0); }
+  to { transform: translateY(32px); }
+}
+
+@keyframes tileAssemble {
+  from { transform: translateY(20px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes pileUp1 {
+  from { transform: translateY(26px) rotate(-1deg); }
+  to { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes pileUp2 {
+  from { transform: translateY(42px) rotate(1deg); }
+  to { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes sortRow {
+  from { transform: translateX(-20px); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes charPop {
+  from { transform: translateY(14px) scale(0.85); opacity: 0.25; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes urgentLift {
+  from { transform: translateY(28px) scale(0.96); }
+  to { transform: translateY(0) scale(1); }
+}
+
+@keyframes fileTravel {
+  from { transform: translateX(-36px); opacity: 0.4; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fillBar {
+  from { transform: scaleX(0.05); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes storageBar {
+  from { transform: scaleX(0.1); }
+  to { transform: scaleX(0.7); }
+}
+
+@keyframes roleShiftLeft {
+  from { transform: translateX(16px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes roleShiftRight {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(0); }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    transform-origin: left center;
+    animation: readProgress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hero-headline,
+  .scroll-hero-art,
+  .scroll-hero-blobs,
+  .scroll-tile-assemble,
+  .scroll-pile-1,
+  .scroll-pile-2,
+  .scroll-sort-row,
+  .scroll-char-1,
+  .scroll-char-2,
+  .scroll-char-3,
+  .scroll-char-4,
+  .scroll-char-5,
+  .scroll-char-6,
+  .scroll-urgent-lift,
+  .scroll-file-travel,
+  .scroll-fill-bar,
+  .scroll-storage-bar,
+  .scroll-role-left,
+  .scroll-role-right,
+  .scroll-part-left,
+  .scroll-part-right,
+  .scroll-surface,
+  .scroll-compress-bar,
+  .scroll-progress {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

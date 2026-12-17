@@ -1,0 +1,56 @@
+@keyframes tileFloatA {
+  0%, 100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+}
+
+@keyframes tileFloatB {
+  0%, 100% {
+    transform: translateY(0) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.22) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.floatTileLeft {
+  animation: tileFloatA 4.5s ease-in-out infinite;
+}
+
+.floatTileRight {
+  animation: tileFloatB 5s ease-in-out 0.4s infinite;
+}
+
+.sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkleTwinkle 3.2s ease-in-out infinite;
+}
+
+.ctaSection[data-offscreen="true"] .floatTileLeft,
+.ctaSection[data-offscreen="true"] .floatTileRight,
+.ctaSection[data-offscreen="true"] .sparkle {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatTileLeft,
+  .floatTileRight,
+  .sparkle {
+    animation: none !important;
+  }
+}
