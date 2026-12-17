@@ -19,7 +19,7 @@ export interface Feature {
 export const SITE = {
   name: "Mikan",
   tagline: "Never Miss a Drop.",
-  status: "Prototype — Android mobile only (iOS and web not available)",
+  status: "Prototype - Android mobile only",
   developer: "Dave Aillerr Rivas",
   email: "drivas.aillerr@gmail.com",
   repo: "https://github.com/daveaillerr/mikan-app.git",

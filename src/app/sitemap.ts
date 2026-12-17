@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { FEATURES } from "@/data/mikan";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://mikan-app.example.com";
@@ -16,10 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const featureRoutes = FEATURES.map((f) => ({
-    url: `${base}/showcase/${f.slug}`,
-    lastModified: new Date(),
-  }));
-
-  return [...staticRoutes, ...featureRoutes];
+  return staticRoutes;
 }

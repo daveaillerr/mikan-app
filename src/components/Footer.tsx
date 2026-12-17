@@ -30,13 +30,7 @@ export function Footer() {
           <p>{SITE.status}.</p>
           <p>
             Built by {SITE.developer} ·{" "}
-            <a
-              href={`mailto:${SITE.email}`}
-              className="inline-flex min-h-[44px] items-center underline decoration-[#E6E0DA] underline-offset-4 hover:text-[#1E1B18] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E1B18] md:min-h-0"
-            >
-              {SITE.email}
-            </a>{" "}
-            · {SITE.license} License
+            {SITE.license} License
           </p>
         </div>
 
